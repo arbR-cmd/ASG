@@ -139,17 +139,15 @@
         .text-content ul li { margin-bottom: 8px; }
         
         .image-content { flex: 1; }
-        
-        /* NUEVO CÓDIGO: Asegura que la imagen tenga proporciones perfectas y no se estire */
         .image-content img { 
             border-radius: 12px; 
             box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
             width: 100%;
             height: 100%;
-            max-height: 400px; /* Altura máxima para que no sea inmensa en monitores grandes */
-            object-fit: cover; /* Recorta inteligentemente para llenar el espacio sin deformar */
+            max-height: 400px; 
+            object-fit: cover; 
             display: block;
-            background-color: #e9ecef; /* Un color de fondo suave por si la imagen tarda en cargar */
+            background-color: #e9ecef; 
         }
 
         /* ==========================================================================
@@ -181,7 +179,7 @@
         /* ==========================================================================
            UBICACIÓN Y MAPA
            ========================================================================== */
-        .contacto-section { padding: 60px 10%; background-color: var(--light-bg); text-align: center; }
+        .contacto-section { padding: 80px 10%; background-color: var(--light-bg); text-align: center; }
         .contacto-info { margin-bottom: 30px; }
         .contacto-info p { font-size: 1.2rem; font-weight: 500; margin-bottom: 10px; }
         .map-enlace { font-size: 1.1rem; color: var(--light-blue); font-weight: 600; text-decoration: underline; display: inline-block; margin-bottom: 20px; }
@@ -198,6 +196,50 @@
             width: 100%; 
             display: block; 
         }
+
+        /* ==========================================================================
+           NUEVA SECCIÓN: CONTÁCTENOS
+           ========================================================================== */
+        .contactenos-section { 
+            padding: 60px 10%; 
+            background-color: var(--white); 
+            text-align: center; 
+        }
+        .contactenos-section h2 { 
+            font-size: 2.5rem; 
+            margin-bottom: 35px; 
+            color: #111; 
+            position: relative;
+        }
+        .contact-grid { 
+            display: flex; 
+            justify-content: center; 
+            gap: 40px; 
+            flex-wrap: wrap; 
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .contact-card { 
+            background: var(--light-bg); 
+            padding: 30px 40px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
+            flex: 1;
+            min-width: 280px;
+            transition: transform 0.3s;
+        }
+        .contact-card:hover { transform: translateY(-5px); }
+        .contact-card h3 { 
+            margin-bottom: 12px; 
+            font-size: 1.3rem; 
+            color: var(--primary-blue); 
+        }
+        .contact-card a { 
+            font-size: 1.15rem; 
+            font-weight: 600; 
+            color: var(--dark-text);
+        }
+        .contact-card a:hover { color: var(--light-blue); }
 
         /* ==========================================================================
            FOOTER
@@ -222,7 +264,7 @@
             .content-section, .content-section.reverse { flex-direction: column; text-align: center; padding: 60px 5%; gap: 40px; }
             .text-content ul { display: inline-block; text-align: left; }
             .hero h1 { font-size: 2.8rem; }
-            .image-content img { max-height: 350px; } /* Más pequeño en tablets */
+            .image-content img { max-height: 350px; }
         }
         
         @media (max-width: 768px) {
@@ -233,8 +275,9 @@
             .btn { width: 100%; max-width: 300px; margin-bottom: 10px; }
             .icon-bar { gap: 30px; }
             .icon-item { width: 120px; }
-            .image-content img { max-height: 250px; } /* Aún más proporcionado en celulares */
+            .image-content img { max-height: 250px; } 
             .map-container iframe { height: 350px; } 
+            .contact-grid { flex-direction: column; gap: 20px; }
         }
     </style>
 </head>
@@ -249,7 +292,7 @@
                 <li><a href="#" onclick="scrollToSection('hero')">Inicio</a></li>
                 <li><a href="#" onclick="scrollToSection('soluciones-seccion')">Servicios</a></li>
                 <li><a href="#" onclick="scrollToSection('experiencia')">Nosotros</a></li>
-                <li><a href="#" onclick="scrollToSection('contacto')">Contactos</a></li>
+                <li><a href="#" onclick="scrollToSection('contactenos')">Contactos</a></li>
             </ul>
         </nav>
     </header>
@@ -385,6 +428,20 @@
         </div>
         <div class="map-container">
             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.187443211348!2d-84.09892202623563!3d10.001370373013708!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa0fb7a4a0d81e7%3A0x44d2903083181ec9!2sASG%20LOGISTICS%20EIRL!5e0!3m2!1ses-419!2scr!4v1779128941730!5m2!1ses-419!2scr" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <section id="contactenos" class="contactenos-section">
+        <h2>Contáctenos</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>📩 Correo Electrónico</h3>
+                <p><a href="mailto:info@asglogisticscr.com">info@asglogisticscr.com</a></p>
+            </div>
+            <div class="contact-card">
+                <h3>📞 Teléfono Directo</h3>
+                <p><a href="tel:+50661160175">(+506) 6116-0175</a></p>
+            </div>
         </div>
     </section>
 
